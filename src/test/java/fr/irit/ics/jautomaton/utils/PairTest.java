@@ -16,6 +16,7 @@
 package fr.irit.ics.jautomaton.utils;
 
 import java.util.Objects;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -132,7 +133,7 @@ class PairTest {
         final Pair<Integer, Integer> pair1 = getNewPair();
         final Pair<Integer, Integer> pair2
                 = getNewPair(DEFAULT_DIFFERENT_FIRST_ELEMENT, DEFAULT_DIFFERENT_SECOND_ELEMENT);
-        int expectedComparison1 = pair1.hashCode() - pair2.hashCode();
+        int expectedComparison1 = Integer.compare(pair1.hashCode(), pair2.hashCode());
 
         int comparison1 = pair1.compareTo(pair2);
 

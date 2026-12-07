@@ -15,10 +15,12 @@
  */
 package fr.irit.ics.jautomaton.impl;
 
-import fr.irit.ics.jautomaton.Condition;
 import java.util.List;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import fr.irit.ics.jautomaton.Condition;
 
 /**
  *
@@ -36,8 +38,8 @@ class AbstractConditionTest {
 
     @Test
     void testCompareTwoNonNullShouldSuccess() {
-        int expectedComparison1 = CONDITION1_HASHCODE - CONDITION2_HASHCODE;
-        int expectedComparison2 = CONDITION2_HASHCODE - CONDITION1_HASHCODE;
+        int expectedComparison1 = Integer.compare(CONDITION1_HASHCODE, CONDITION2_HASHCODE);
+        int expectedComparison2 = Integer.compare(CONDITION2_HASHCODE, CONDITION1_HASHCODE);
 
         int comparison1 = condition1.compareTo(condition2);
         int comparison2 = condition2.compareTo(condition1);

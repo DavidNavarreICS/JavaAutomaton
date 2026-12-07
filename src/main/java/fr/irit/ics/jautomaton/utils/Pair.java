@@ -18,8 +18,8 @@ package fr.irit.ics.jautomaton.utils;
 import java.util.Objects;
 
 /**
- * Supports the creation of typed pair of objects. As objects from this class may be used as Map keys, it implements
- * Comparable.
+ * Supports the creation of typed pair of objects. As objects from this class
+ * may be used as Map keys, it implements Comparable.
  *
  * @param <E1> the type of the first object of the pair
  * @param <E2> the type of the second object of the pair
@@ -65,7 +65,7 @@ public final class Pair<E1, E2> implements Comparable<Pair<E1, E2>> {
         if (Objects.isNull(aPair)) {
             return DEFAULT_COMPARISON_RESULT;
         } else {
-            return this.hashCode() - aPair.hashCode();
+            return Integer.compare(this.hashCode(), aPair.hashCode());
         }
     }
 

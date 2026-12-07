@@ -15,8 +15,9 @@
  */
 package fr.irit.ics.jautomaton.impl;
 
-import fr.irit.ics.jautomaton.Condition;
 import java.util.Objects;
+
+import fr.irit.ics.jautomaton.Condition;
 
 /**
  * This class implements a comparable condition.
@@ -35,7 +36,7 @@ public abstract class AbstractCondition implements Condition {
         if (Objects.isNull(aCondition)) {
             return DEFAULT_COMPARISON_RESULT;
         } else {
-            return this.hashCode() - aCondition.hashCode();
+            return Integer.compare(this.hashCode(), aCondition.hashCode());
         }
     }
 }

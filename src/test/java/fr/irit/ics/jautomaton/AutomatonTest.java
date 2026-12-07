@@ -81,8 +81,8 @@ class AutomatonTest {
     private static final ConditionNeverVerified p3 = new ConditionNeverVerified();
     private static final ActionImpl a1 = new ActionImpl(1);
     private static final ActionImpl a2 = new ActionImpl(2);
-    private static final Object[] parametersS1 = new Object[]{true, "FOO1", "FOO2"};
-    private static final Object[] parametersS2 = new Object[]{false, "FOO1", "FOO2"};
+    private static final Object[] parametersS1 = {true, "FOO1", "FOO2"};
+    private static final Object[] parametersS2 = {false, "FOO1", "FOO2"};
     private final Set<State> allStates;
     private final Set<State> noState;
     private final Set<Event> allEvents;
@@ -251,7 +251,7 @@ class AutomatonTest {
         final Automaton<Event, State> automaton = getAutomatonWithInitialState();
         final ActionImpl actionImpl = new ActionImpl(0);
         automaton.registerInitialization(State.S1, actionImpl);
-        Object[] parameters = new Object[]{0.0F, "FOO"};
+        Object[] parameters = {0.0F, "FOO"};
         automaton.initialize(Arrays.asList(parameters));
         State result = automaton.getCurrentState();
         Assertions.assertEquals(State.S1, result,
@@ -265,7 +265,7 @@ class AutomatonTest {
         final Automaton<Event, State> automaton = getAutomatonWithInitialState();
         final ActionImpl actionImpl = null;
         automaton.registerInitialization(State.S1, actionImpl);
-        Object[] parameters = new Object[]{0.0F, "FOO"};
+        Object[] parameters = {0.0F, "FOO"};
         automaton.initialize(Arrays.asList(parameters));
         State result = automaton.getCurrentState();
         Assertions.assertEquals(State.S1, result,
@@ -280,7 +280,7 @@ class AutomatonTest {
         final List<Action> actions = Collections.emptyList();
         final List<Condition> conditions = Collections.emptyList();
         automaton.registerInitialization(states, actions, conditions);
-        Object[] parameters = new Object[]{0.0F, "FOO"};
+        Object[] parameters = {0.0F, "FOO"};
         automaton.initialize(Arrays.asList(parameters));
         State result = automaton.getCurrentState();
         Assertions.assertEquals(State.S1,
@@ -295,7 +295,7 @@ class AutomatonTest {
         final List<Action> actions = null;
         final List<Condition> conditions = null;
         automaton.registerInitialization(states, actions, conditions);
-        Object[] parameters = new Object[]{0.0F, "FOO"};
+        Object[] parameters = {0.0F, "FOO"};
         automaton.initialize(Arrays.asList(parameters));
         State result = automaton.getCurrentState();
         Assertions.assertEquals(State.S1, result,
