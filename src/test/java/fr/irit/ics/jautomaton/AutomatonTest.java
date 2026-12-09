@@ -83,17 +83,10 @@ class AutomatonTest {
     private static final ActionImpl a2 = new ActionImpl(2);
     private static final Object[] parametersS1 = {true, "FOO1", "FOO2"};
     private static final Object[] parametersS2 = {false, "FOO1", "FOO2"};
-    private final Set<State> allStates;
-    private final Set<State> noState;
-    private final Set<Event> allEvents;
-    private final Set<Event> noEvent;
-
-    AutomatonTest() {
-        this.noEvent = new HashSet<>(0);
-        this.allEvents = EnumSet.allOf(Event.class);
-        this.noState = new HashSet<>(0);
-        this.allStates = EnumSet.allOf(State.class);
-    }
+    private final Set<State> allStates = EnumSet.allOf(State.class);
+    private final Set<State> noState = new HashSet<>(0);
+    private final Set<Event> allEvents = EnumSet.allOf(Event.class);
+    private final Set<Event> noEvent = new HashSet<>(0);
 
     @Test
     void testConstructorNullEventSetShouldFail() {

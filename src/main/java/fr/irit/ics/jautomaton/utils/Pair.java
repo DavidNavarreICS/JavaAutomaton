@@ -18,7 +18,7 @@ package fr.irit.ics.jautomaton.utils;
 import java.util.Objects;
 
 /**
- * Supports the creation of typed pair of objects. As objects from this class
+ * Supports the creation of typed pairs of objects. As objects from this class
  * may be used as Map keys, it implements Comparable.
  *
  * @param <E1> the type of the first object of the pair
@@ -26,7 +26,7 @@ import java.util.Objects;
  *
  * @author David Navarre
  */
-public final class Pair<E1, E2> implements Comparable<Pair<E1, E2>> {
+public record Pair<E1, E2>(E1 first, E2 second) implements Comparable<Pair<E1, E2>> {
 
     /**
      * Default comparison value when comparing to a null value.
@@ -40,25 +40,6 @@ public final class Pair<E1, E2> implements Comparable<Pair<E1, E2>> {
      * Used to compute the hashcode.
      */
     private static final int HASHCODE_MODIFIER = 53;
-    /**
-     * The first object.
-     */
-    private final E1 first;
-    /**
-     * The second object.
-     */
-    private final E2 second;
-
-    /**
-     * Build a typed pair of two objects.
-     *
-     * @param aFirstObject the first object
-     * @param aSecondObject the second object
-     */
-    public Pair(final E1 aFirstObject, final E2 aSecondObject) {
-        this.first = aFirstObject;
-        this.second = aSecondObject;
-    }
 
     @Override
     public int compareTo(final Pair<E1, E2> aPair) {
@@ -67,19 +48,6 @@ public final class Pair<E1, E2> implements Comparable<Pair<E1, E2>> {
         } else {
             return Integer.compare(this.hashCode(), aPair.hashCode());
         }
-    }
-
-    @Override
-    public boolean equals(final Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Pair<?, ?> other = (Pair<?, ?>) obj;
-        return (Objects.equals(this.first, other.first)
-                && Objects.equals(this.second, other.second));
     }
 
     /**

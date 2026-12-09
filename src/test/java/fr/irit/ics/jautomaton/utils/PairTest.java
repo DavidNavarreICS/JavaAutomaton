@@ -26,9 +26,6 @@ import org.junit.jupiter.api.Test;
  */
 class PairTest {
 
-    PairTest() {
-    }
-
     private static final int DEFAULT_FIRST_ELEMENT = 0;
     private static final int DEFAULT_DIFFERENT_FIRST_ELEMENT = 1;
     private static final int DEFAULT_SECOND_ELEMENT = 0;
@@ -59,10 +56,18 @@ class PairTest {
     }
 
     @Test
+    void testRecordAccessorsReturnComponents() {
+        Pair<Integer, Integer> aPair = getNewPair();
+
+        Assertions.assertEquals(Integer.valueOf(DEFAULT_FIRST_ELEMENT), aPair.first(), "First component should match the default value");
+        Assertions.assertEquals(Integer.valueOf(DEFAULT_SECOND_ELEMENT), aPair.second(), "Second component should match the default value");
+    }
+
+    @Test
     void testHashCodeNotNull() {
         Pair<Integer, Integer> aPair = getNewPair();
-        Integer result = aPair.hashCode();
-        Integer notExpected = 0;
+        int result = aPair.hashCode();
+        int notExpected = 0;
         Assertions.assertNotEquals(notExpected, result, "Hashcode cannot be null");
     }
 
