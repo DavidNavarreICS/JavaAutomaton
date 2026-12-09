@@ -137,6 +137,23 @@ class AutomatonTest {
     }
 
     @Test
+    void testConstructorCopiesProvidedSets() {
+        final Set<Event> events = EnumSet.of(Event.E1);
+        final Set<State> states = EnumSet.of(State.S1, State.S2);
+        final Automaton<Event, State> automaton = new Automaton<>(events, states);
+        automaton.registerTransition(State.S1, Event.E1, State.S2);
+
+        events.clear();
+        states.clear();
+
+        Assertions.assertDoesNotThrow(() -> automaton.addPropertyChangeListener(
+                "E1" + Automaton.ENABLED_SUFFIX, event -> {
+                }),
+                "Adding a property change listener should not throw an exception.");
+        Assertions.assertTrue(automaton.toString().contains("S1=>E1"), "The automaton should contain the transition S1=>E1");
+    }
+
+    @Test
     void testAcceptEventIsCorrect() {
         final Automaton<Event, State> automaton = getAutomatonWithInitialState();
         automaton.initialize();

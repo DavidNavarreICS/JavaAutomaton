@@ -15,14 +15,13 @@
  */
 package fr.irit.ics.jautomaton;
 
-import fr.irit.ics.jautomaton.impl.AbstractCondition;
-import fr.irit.ics.jautomaton.utils.Pair;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -31,9 +30,12 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
+import fr.irit.ics.jautomaton.impl.AbstractCondition;
+import fr.irit.ics.jautomaton.utils.Pair;
+
 /**
- * This class allows the creation of simple automata based on the Mealy notation.<br>It embeds means to create and
- * handle:
+ * This class allows the creation of simple automata based on the Mealy
+ * notation.<br>It embeds means to create and handle:
  * <ul>
  * <li>States</li>
  * <li>Events</li>
@@ -42,8 +44,9 @@ import java.util.regex.Pattern;
  * </ul>
  * It embeds property change listening means as a notification mechanism too.
  * <h2>Build a simple Automaton</h2>
- * As an example, Fig.1 presents a simple automaton used to illustrate the basics of the building and use of
- * automata.<br>To build an automaton relies on three methods:
+ * As an example, Fig.1 presents a simple automaton used to illustrate the
+ * basics of the building and use of automata.<br>To build an automaton relies
+ * on three methods:
  * <ul>
  * <li> The constructor of the class
  * <li> The add transitions methods
@@ -82,7 +85,8 @@ import java.util.regex.Pattern;
  *      ...
  * }</pre>
  * <h2>Event handling</h2>
- * The automaton is able to handle events using the method {@link #acceptEvent(java.lang.Enum)} or
+ * The automaton is able to handle events using the method
+ * {@link #acceptEvent(java.lang.Enum)} or
  * {@link #acceptEvent(java.lang.Enum, java.util.List)}. For instance,
  * <pre>
  *      private void doIt(){
@@ -90,10 +94,12 @@ import java.util.regex.Pattern;
  *      }
  * </pre>
  * <h2>Notifications</h2>
- * <br>It is possible to add property change listeners to be notified of state changes and/or event enabling, using
- * {@link Automaton#addPropertyChangeListener(java.lang.String, java.beans.PropertyChangeListener)}. For state changes
- * the property name is {@link Automaton#STATE_PROPERTY} and for event enabling, the property name is the result of the
- * concatenation of the event name and a suffix {@link Automaton#ENABLED_SUFFIX} (for instance:
+ * <br>It is possible to add property change listeners to be notified of state
+ * changes and/or event enabling, using
+ * {@link Automaton#addPropertyChangeListener(java.lang.String, java.beans.PropertyChangeListener)}.
+ * For state changes the property name is {@link Automaton#STATE_PROPERTY} and
+ * for event enabling, the property name is the result of the concatenation of
+ * the event name and a suffix {@link Automaton#ENABLED_SUFFIX} (for instance:
  * <code>Ev1_enabled</code>).
  * <h2>Actions</h2>
  * It is possible to add actions in two different situations:
@@ -115,7 +121,8 @@ import java.util.regex.Pattern;
  * <li> When creating transitions null {@link Automaton#registerTransition(java.lang.Enum, java.lang.Enum,
  * java.lang.Enum, fr.irit.ics.jautomaton.Action, fr.irit.ics.jautomaton.Condition)}
  * </ul>
- * Conditions must implement the interface {@link fr.irit.ics.jautomaton.Condition}
+ * Conditions must implement the interface
+ * {@link fr.irit.ics.jautomaton.Condition}
  *
  * @author David Navarre &lt;David.Navarre@irit.fr&gt;
  *
@@ -198,7 +205,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
      */
     private final Map<Condition, Pair<S, Action>> initialStateData;
     /**
-     * Stores a set of register that may be used by the automaton (for actions and/or conditions).
+     * Stores a set of register that may be used by the automaton (for actions
+     * and/or conditions).
      */
     private final Map<String, Object> registers;
     /**
@@ -211,10 +219,11 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     private final PropertyChangeSupport support;
 
     /**
-     * Build the base structure of an automaton based on a set of events and a set of states.
+     * Creates an automaton with the specified events and states.
      *
-     * @param theEvents must be set containing at least one event.
-     * @param theStates must be set containing at least one state.
+     * @param theEvents the set of events; must not be null or empty
+     * @param theStates the set of states; must not be null or empty
+     * @throws IllegalArgumentException if either set is null or empty
      */
     public Automaton(final Set<E> theEvents, final Set<S> theStates) {
         LOG.log(Level.FINEST,
@@ -230,8 +239,10 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
             throw new IllegalArgumentException(
                     ERROR_SET_OF_STATES_CANNOT_BE_EMPTY);
         }
-        this.events = Collections.unmodifiableSet(theEvents);
-        this.states = Collections.unmodifiableSet(theStates);
+        this.events = Collections.unmodifiableSet(
+                new LinkedHashSet<>(theEvents));
+        this.states = Collections.unmodifiableSet(
+                new LinkedHashSet<>(theStates));
         dataStructure = new HashMap<>();
         initialStateData = new HashMap<>();
         support = new PropertyChangeSupport(this);
@@ -239,8 +250,9 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * This methods is used after the corresponding event occured. The object parameters provided may be used for the
-     * evaluation of the condition and/or the execution of the action.
+     * This methods is used after the corresponding event occured. The object
+     * parameters provided may be used for the evaluation of the condition
+     * and/or the execution of the action.
      *
      * @param event the event that has been triggered
      * @param parameters the parameters of both the condition and the action
@@ -279,7 +291,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
      *
      * @param listener the new listener to be added
      *
-     * @see java.beans.PropertyChangeSupport#addPropertyChangeListener(java.beans.PropertyChangeListener)
+     * @see
+     * java.beans.PropertyChangeSupport#addPropertyChangeListener(java.beans.PropertyChangeListener)
      */
     public void addPropertyChangeListener(
             final PropertyChangeListener listener) {
@@ -296,7 +309,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
      * @param propertyName the name of the property to listen to
      * @param listener the new listener to be added
      *
-     * @see java.beans.PropertyChangeSupport#addPropertyChangeListener(java.lang.String,
+     * @see
+     * java.beans.PropertyChangeSupport#addPropertyChangeListener(java.lang.String,
      * java.beans.PropertyChangeListener)
      */
     public void addPropertyChangeListener(
@@ -362,7 +376,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
      *
      * @return the set of listeners
      *
-     * @see java.beans.PropertyChangeSupport#getPropertyChangeListeners(java.lang.String)
+     * @see
+     * java.beans.PropertyChangeSupport#getPropertyChangeListeners(java.lang.String)
      */
     public PropertyChangeListener[] getPropertyChangeListeners(String propertyName) {
         checkPropertyName(propertyName);
@@ -392,10 +407,11 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Forces the initialization of the automaton by providing some parameters that may be used to evaluate conditions
-     * and/or to execute actions.
+     * Forces the initialization of the automaton by providing some parameters
+     * that may be used to evaluate conditions and/or to execute actions.
      *
-     * @param parameters the possible object values used for condition and/or actions.
+     * @param parameters the possible object values used for condition and/or
+     * actions.
      */
     public void initialize(final List<Object> parameters) {
         LOG.log(Level.FINEST,
@@ -405,8 +421,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Forces the initialization of the automaton without parameters that may be used to evaluate conditions and/or to
-     * execute actions.
+     * Forces the initialization of the automaton without parameters that may be
+     * used to evaluate conditions and/or to execute actions.
      */
     public void initialize() {
         this.initialize(null);
@@ -428,7 +444,7 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
         }
         return (dataStructure.keySet().stream()
                 .anyMatch((Pair<E, S> pair) -> (currentState.equals(pair.getSecond())
-                && pair.getFirst().equals(event))));
+                        && pair.getFirst().equals(event))));
     }
 
     /**
@@ -444,10 +460,12 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Creates an initialization of the automaton by defining the initial state and the action to perform initially.
+     * Creates an initialization of the automaton by defining the initial state
+     * and the action to perform initially.
      *
      * @param initialState the initial not null state
-     * @param initialAction the initial action (if null it is set to a void action
+     * @param initialAction the initial action (if null it is set to a void
+     * action
      */
     public void registerInitialization(final S initialState,
             final Action initialAction) {
@@ -471,12 +489,14 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Registers a complex initialization where several initial states are possible according to some conditions. The
-     * three sets must be ordered.
+     * Registers a complex initialization where several initial states are
+     * possible according to some conditions. The three sets must be ordered.
      *
      * @param initialStates the not empty set of possible initial states
-     * @param initialActions the initial set of actions action (if null it is set to a void action
-     * @param initialConditions the initial set of conditions (if null it is set to an always condition
+     * @param initialActions the initial set of actions action (if null it is
+     * set to a void action
+     * @param initialConditions the initial set of conditions (if null it is set
+     * to an always condition
      */
     public void registerInitialization(
             final List<S> initialStates,
@@ -505,7 +525,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Adds a simple transition between two states that occurs according to a specified event.
+     * Adds a simple transition between two states that occurs according to a
+     * specified event.
      *
      * @param state1 the first state
      * @param event the triggering event
@@ -520,8 +541,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Adds a transition between two states that occurs according to a specified event. When performing the transition,
-     * an action may be executed.
+     * Adds a transition between two states that occurs according to a specified
+     * event. When performing the transition, an action may be executed.
      *
      * @param state1 the first state
      * @param event the triggering event
@@ -539,14 +560,16 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Adds a transition between two states that occurs according to a specified event under some conditions. When
-     * performing the transition, an action may be executed.
+     * Adds a transition between two states that occurs according to a specified
+     * event under some conditions. When performing the transition, an action
+     * may be executed.
      *
      * @param state1 the first state
      * @param event the triggering event
      * @param state2 the future state
      * @param action the action to performed
-     * @param condition the conditions that must be verified to allow the transition
+     * @param condition the conditions that must be verified to allow the
+     * transition
      */
     public void registerTransition(final S state1, final E event,
             final S state2, final Action action,
@@ -572,7 +595,9 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
      *
      * @param listener the new listener to be removed
      *
-     * @see java.beans.PropertyChangeSupport#removePropertyChangeListener(java.beans.PropertyChangeListener) *
+     * @see
+     * java.beans.PropertyChangeSupport#removePropertyChangeListener(java.beans.PropertyChangeListener)
+     * *
      */
     public void removePropertyChangeListener(
             final PropertyChangeListener listener) {
@@ -589,7 +614,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
      * @param propertyName the name of the property that was listened to
      * @param listener the new listener to be removed
      *
-     * @see java.beans.PropertyChangeSupport#removePropertyChangeListener(java.lang.String,
+     * @see
+     * java.beans.PropertyChangeSupport#removePropertyChangeListener(java.lang.String,
      * java.beans.PropertyChangeListener)
      */
     public void removePropertyChangeListener(
@@ -632,9 +658,9 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
                             -> (entry.getKey().getSecond().equals(state)))
                     .map((Map.Entry<Pair<E, S>, Map<Condition, Pair<S, Action>>> entry)
                             -> state
-                    + "=>" + entry.getKey().getFirst()
-                    + "=>" + entry.getValue().values()
-                    + "\n")
+                            + "=>" + entry.getKey().getFirst()
+                            + "=>" + entry.getValue().values()
+                            + "\n")
                     .reduce(toString, String::concat);
         }
         return toString;
@@ -652,7 +678,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Provides an error message used when attempting to create an already existing register.
+     * Provides an error message used when attempting to create an already
+     * existing register.
      *
      * @param name the name of the register
      *
@@ -663,7 +690,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Provides an error message used when attempting to use an non-existing register.
+     * Provides an error message used when attempting to use an non-existing
+     * register.
      *
      * @param name the name of the register
      *
@@ -687,7 +715,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Verify if the property listened refers to a state change of to an event enabling change.
+     * Verify if the property listened refers to a state change of to an event
+     * enabling change.
      *
      * @param propertyName the property to listen to
      */
@@ -706,7 +735,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Produces an error message used when an event is not allowed when the system is in the current state.
+     * Produces an error message used when an event is not allowed when the
+     * system is in the current state.
      *
      * @param event the event that occured
      *
@@ -721,10 +751,12 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Produces an error message when no state change is possible from the current state.
+     * Produces an error message when no state change is possible from the
+     * current state.
      *
      * @param event the event that occured
-     * @param parameters the parameters used for condition and/or action computing
+     * @param parameters the parameters used for condition and/or action
+     * computing
      *
      * @return the error message
      */
@@ -738,7 +770,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Really performs the state change. When performed, the event enabling is computed.
+     * Really performs the state change. When performed, the event enabling is
+     * computed.
      *
      * @param state the future state
      */
@@ -764,7 +797,8 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Registers the initialization process in the case of multiple initial states.
+     * Registers the initialization process in the case of multiple initial
+     * states.
      *
      * @param initialStates the non empty set of initial states
      * @param initialActions a set of actions
@@ -800,10 +834,13 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
     }
 
     /**
-     * Registers the initialization process in the case of a single initial state.
+     * Registers the initialization process in the case of a single initial
+     * state.
      *
-     * @param initialActions the initial action (at most the first item of this list is used)
-     * @param initialStates the initial state (at most the first item of this list is used)
+     * @param initialActions the initial action (at most the first item of this
+     * list is used)
+     * @param initialStates the initial state (at most the first item of this
+     * list is used)
      */
     private void registerSingleStateInitialization(
             final List<Action> initialActions,
@@ -823,13 +860,14 @@ public final class Automaton<E extends Enum<E>, S extends Enum<S>> {
 
     /**
      * Try to go from the current state to the future state.
-     * <br>The future state is determined amongst a set of possible future states by checking some conditions (the
-     * conditions may be evaluated using object parameters).
+     * <br>The future state is determined amongst a set of possible future
+     * states by checking some conditions (the conditions may be evaluated using
+     * object parameters).
      *
      * @param event the event that occured (only for notification purpose)
      * @param futurState the set of possible future states
-     * @param parameters the set of parameters used for evaluating the conditions and/or the execution of the
-     * corresponding action.
+     * @param parameters the set of parameters used for evaluating the
+     * conditions and/or the execution of the corresponding action.
      */
     private void tryStateChange(
             final E event,
