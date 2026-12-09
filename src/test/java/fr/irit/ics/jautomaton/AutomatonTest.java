@@ -15,7 +15,6 @@
  */
 package fr.irit.ics.jautomaton;
 
-import fr.irit.ics.jautomaton.impl.AbstractCondition;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
@@ -26,8 +25,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import fr.irit.ics.jautomaton.impl.AbstractCondition;
 
 /**
  *
@@ -402,7 +404,7 @@ class AutomatonTest {
 
     @Test
     void testRegisterInitializationMultipleStateWithActionAndConditionEmptySetOfState() {
-        final ArrayList<State> noStateList = new ArrayList<State>(0);
+        final ArrayList<State> noStateList = new ArrayList<>(0);
         final Automaton<Event, State> automaton = getFooAutomaton();
         final IllegalArgumentException exception = Assertions.assertThrows(
                 IllegalArgumentException.class,
