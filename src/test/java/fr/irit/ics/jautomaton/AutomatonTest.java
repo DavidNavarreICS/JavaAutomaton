@@ -94,9 +94,7 @@ class AutomatonTest {
     void testConstructorNullEventSetShouldFail() {
         final IllegalArgumentException exception = Assertions.assertThrows(
                 IllegalArgumentException.class,
-                () -> {
-                    new Automaton<>(null, allStates);
-                }, "Null event not allowed.");
+                () -> new Automaton<>(null, allStates), "Null event not allowed.");
         final String exceptionMessage = exception.getMessage();
         Assertions.assertEquals(ERROR_SET_OF_EVENTS_CANNOT_BE_EMPTY, exceptionMessage,
                 NULL_SET_OF_EVENTS_SHOULD_TRIGGER_AN_EXCEPTION);
@@ -106,9 +104,7 @@ class AutomatonTest {
     void testConstructorEmptyEventSetShouldFail() {
         final IllegalArgumentException exception = Assertions.assertThrows(
                 IllegalArgumentException.class,
-                () -> {
-                    new Automaton<>(noEvent, allStates);
-                }, "Empty event set not allowed.");
+                () -> new Automaton<>(noEvent, allStates), "Empty event set not allowed.");
         final String exceptionMessage = exception.getMessage();
         Assertions.assertEquals(ERROR_SET_OF_EVENTS_CANNOT_BE_EMPTY, exceptionMessage,
                 EMPTY_SET_OF_EVENTS_SHOULD_TRIGGER_AN_EXCEPTION);
@@ -118,9 +114,7 @@ class AutomatonTest {
     void testConstructorNullStateSetShouldFail() {
         final IllegalArgumentException exception = Assertions.assertThrows(
                 IllegalArgumentException.class,
-                () -> {
-                    new Automaton<>(allEvents, null);
-                }, "Null state not allowed.");
+                () -> new Automaton<>(allEvents, null), "Null state not allowed.");
         final String exceptionMessage = exception.getMessage();
         Assertions.assertEquals(ERROR_SET_OF_STATES_CANNOT_BE_EMPTY, exceptionMessage,
                 NULL_SET_OF_STATES_SHOULD_TRIGGER_AN_EXCEPTION);
@@ -130,9 +124,7 @@ class AutomatonTest {
     void testConstructorEmptyStateSetShouldFail() {
         final IllegalArgumentException exception = Assertions.assertThrows(
                 IllegalArgumentException.class,
-                () -> {
-                    new Automaton<>(allEvents, noState);
-                }, "Empty state set not allowed.");
+                () -> new Automaton<>(allEvents, noState), "Empty state set not allowed.");
         final String exceptionMessage = exception.getMessage();
         Assertions.assertEquals(ERROR_SET_OF_STATES_CANNOT_BE_EMPTY, exceptionMessage,
                 EMPTY_SET_OF_STATES_SHOULD_TRIGGER_AN_EXCEPTION);
